@@ -10,6 +10,7 @@
 #       reference: optional; reference
 #       reference_name: name the reference; by default "Paper"
 #       type: Paper | Talk | Poster | Extended Abstract | ...
+#       artifact_status: optional; Evaluated | Reproducible
 #     media: all fields optional
 #       file: if true - at media/'slug'.pdf; if string - at media/'the-string'
 #       presentation: if true - at media/'slug'-presentation.pdf; if string - at media/'the-string'
@@ -78,6 +79,7 @@
     year: 2026
     reference: { doi: 10.4230/LIPIcs.ECOOP.2026.16 }
     type: Paper
+    artifact_status: Reproducible
   media:
     file: true
     artifact: { doi: 10.4230/DARTS.12.1.4 }

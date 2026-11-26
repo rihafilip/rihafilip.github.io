@@ -6,6 +6,9 @@ $text:   #3b3b3b;
 $head:   #1f2328;
 $muted:  #6b7280;
 $link:   #0b5cad;
+$pill-talk:  #a66f00;
+$pill-paper: #1e8a4c;
+$pill-other: #b3261e;
 
 header .avatar {
   width: 150px; aspect-ratio: 1; object-fit: cover;
@@ -101,10 +104,15 @@ a:hover { color: darken($link, 12%); }
 
 .pill {
   display: inline-block; vertical-align: middle;
+  margin: .35rem 0;
   padding: .1rem .6rem; border: 1.5px solid $link; border-radius: 4px;
   font-family: "Source Sans 3", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  font-size: .8rem; font-weight: 600; line-height: 1.4; color: $link;
+  font-size: .8rem; font-weight: 600; line-height: 1.4;
+  border-color: $link; color: $link;
 }
+.pill-type  { border-color: $pill-other; color: $pill-other; }
+.pill-talk { border-color: $pill-talk;  color: $pill-talk; }
+.pill-paper { border-color: $pill-paper; color: $pill-paper; }
 
 @media (prefers-color-scheme: dark) {
   body                 { background: #111418; color: #c9ccd1; }
@@ -126,6 +134,9 @@ a:hover { color: darken($link, 12%); }
   .btn, .btn:hover     { background: #6cb0ff; color: #111418; }
   .btn:hover           { background: #9ccaff; }
   .pill                { border-color: #6cb0ff; color: #6cb0ff; }
+  .pill-type           { border-color: #ff8a80; color: #ff8a80; }
+  .pill-talk           { border-color: #f2c14e; color: #f2c14e; }
+  .pill-paper          { border-color: #6fd08c; color: #6fd08c; }
   .bib-toggle summary  { color: #6cb0ff; }
   .bib-toggle summary:hover { color: #9ccaff; }
   .bib-copy            { background: #1a1d23; border-color: #6cb0ff; color: #6cb0ff; }

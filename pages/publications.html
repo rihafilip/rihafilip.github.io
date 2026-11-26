@@ -45,7 +45,16 @@ permalink: /publications/
   <li class="pub-entry" id="{{ slug }}">
     <details>
       <summary>
-        <h3 class="pub-entry-title">{{ p.title }}{% if p.info.type != "Paper" %} <span class="pill">{{ p.info.type }}</span>{% endif %}</h3>
+        <h3 class="pub-entry-title">{{ p.title }}
+          <br>
+            <span class="pill pill-type pill-{{ p.info.type | slugify }}">{{ p.info.type }}</span>
+            {% if p.media.video %}
+              <span class="pill">Video available</span>
+            {% endif %}
+            {% if p.info.artifact_status %}
+              <span class="pill">Artifact {{ p.info.artifact_status }}</span>
+            {% endif %}
+          </h3>
         {% if p.info.venue %}
           <span class="pub-venue">{{ p.info.venue }}</span>
         {% endif %}

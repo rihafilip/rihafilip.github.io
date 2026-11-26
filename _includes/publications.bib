@@ -14,8 +14,14 @@
 {%- unless other.title %}
   title = {{ o }}{{ o }}{{ p.title }}{{ c }}{{ c }},
 {%- endunless -%}
-{%- unless other.author %}
-  author = {{ o }}{{ p.authors | join: " and " }}{{ c }},
+{%- unless other.author -%}
+{%- assign authors = "" | split: "" -%}
+{%- for name in p.authors -%}
+{%- assign parts = name | split: " " -%}
+{%- capture short -%}{%- for part in parts -%}{%- if forloop.last -%}{{ part }}{%- else -%}{{ part | slice: 0 | append: ". " }}{%- endif -%}{%- endfor -%}{%- endcapture -%}
+{%- assign authors = authors | push: short -%}
+{%- endfor %}
+  author = {{ o }}{{ authors | join: " and " }}{{ c }},
 {%- endunless -%}
 {%- if p.info.venue -%}{%- unless other.booktitle %}
   booktitle = {{ o }}{{ p.info.venue }}{{ c }},
